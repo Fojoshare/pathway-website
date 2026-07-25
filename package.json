@@ -1,0 +1,9 @@
+{
+  "name": "pathwaytap-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist/t dist/.well-known dist/assets && cp index.html retailers.html styles.css tag.js _redirects dist/ && cp assets/pathway-logo-white.png assets/racks-hero.png assets/racks-hero-cutout.png assets/racks-generated-source.png assets/racks-hero-generated.png dist/assets/ && cp t/index.html dist/t/index.html && cp .well-known/apple-app-site-association dist/.well-known/apple-app-site-association && cp vercel.json dist/vercel.json"
+  },
+  "devDependencies": {}
+}

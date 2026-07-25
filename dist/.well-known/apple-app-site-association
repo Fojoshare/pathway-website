@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "3NNN84T6Y7.tap.Pathway"
+        ],
+        "components": [
+          {
+            "/": "/t/*",
+            "comment": "Open Pathway tags in the full app when installed."
+          }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": [
+      "3NNN84T6Y7.tap.Pathway.Clip"
+    ]
+  }
+}
