@@ -9,15 +9,18 @@
     <meta
       name="apple-itunes-app"
       content="app-id=6756865299, app-clip-bundle-id=tap.Pathway.Clip">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=20260804s">
   </head>
-  <body>
-    <main class="shell">
-      <header class="tag-header">
+  <body class="tag-page">
+    <main class="tag-shell">
+      <header class="tag-view-header">
+        <a class="tag-brand" href="/" aria-label="Pathway home">
+          <img src="/assets/pathway-logo-white.png" alt="">
+        </a>
         <div>
-          <p class="eyebrow">Available here</p>
+          <p id="tag-org" class="eyebrow">Pathway Tap</p>
           <h1 id="tag-title">Loading...</h1>
-          <p id="tag-subtitle" class="muted">Pathway Tap</p>
+          <p id="tag-subtitle" class="muted">Finding products nearby</p>
         </div>
       </header>
 
@@ -29,6 +32,24 @@
       <section id="products" class="product-list" aria-live="polite"></section>
     </main>
 
-    <script src="/tag.js" type="module"></script>
+    <div id="save-sheet" class="save-sheet" hidden>
+      <button id="save-backdrop" class="save-backdrop" type="button" aria-label="Close"></button>
+      <section class="save-panel" role="dialog" aria-modal="true" aria-labelledby="save-title">
+        <div class="save-handle" aria-hidden="true"></div>
+        <div class="save-panel-content">
+          <div id="save-preview" class="save-preview"></div>
+          <div>
+            <h2 id="save-title">Save favorites in Pathway.</h2>
+            <p class="muted">Create an account to keep finds from every store in one place.</p>
+          </div>
+          <div class="save-actions">
+            <a class="button button-primary" href="/signup">Create account</a>
+            <button id="save-close" class="button button-secondary" type="button">Keep browsing</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/tag.js?v=20260804s" type="module"></script>
   </body>
 </html>

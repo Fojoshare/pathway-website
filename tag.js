@@ -3,8 +3,20 @@ const SUPABASE_ANON_KEY = "sb_publishable_b8E1zCfVkZ7ipQKUo23BrQ_8NDlUkE6";
 
 const stateEl = document.querySelector("#state");
 const productsEl = document.querySelector("#products");
+const orgEl = document.querySelector("#tag-org");
 const titleEl = document.querySelector("#tag-title");
 const subtitleEl = document.querySelector("#tag-subtitle");
+const saveSheetEl = document.querySelector("#save-sheet");
+const savePreviewEl = document.querySelector("#save-preview");
+const saveBackdropEl = document.querySelector("#save-backdrop");
+const saveCloseEl = document.querySelector("#save-close");
+
+const savedItemsKey = "pathway.web.savedItems";
+const deviceIdKey = "pathway.web.anonymousDeviceId";
+const sessionId = makeId();
+
+let currentTag = null;
+let savedItems = loadSavedItems();
 
 const tagId = getTagIdFromPath();
 
@@ -59,10 +71,13 @@ async function fetchTag(id) {
 }
 
 function renderTag(tag) {
+  currentTag = tag;
   const products = normalizeProducts(tag);
+  const orgName = deriveOrgName(products);
 
   titleEl.textContent = "Available here";
-  subtitleEl.textContent = tag.nickname || "Pathway Tap";
+  orgEl.textContent = orgName || "Pathway Tap";
+  subtitleEl.textContent = tag.nickname || "Products nearby";
   stateEl.hidden = true;
 
   if (!products.length) {
@@ -71,6 +86,7 @@ function renderTag(tag) {
   }
 
   productsEl.replaceChildren(...products.map(renderProductCard));
+  recordTagOpened(tag, products);
 }
 
 function normalizeProducts(tag) {
@@ -83,15 +99,16 @@ function normalizeProducts(tag) {
 
 function renderProductCard(product) {
   const url = product.checkout_url || product.source_url || product.url || "#";
-  const card = document.createElement("a");
+  const destinationUrl = normalizeUrl(url);
+  const card = document.createElement("article");
   card.className = "product-card";
-  card.href = normalizeUrl(url);
 
   const image = document.createElement("img");
   image.className = "product-image";
-  image.alt = "";
+  image.alt = product.name || "Product image";
   image.loading = "lazy";
   image.src = product.image_url || "";
+  image.onerror = () => image.classList.add("is-empty");
 
   const copy = document.createElement("div");
   copy.className = "product-copy";
@@ -113,12 +130,112 @@ function renderProductCard(product) {
   price.className = "price";
   price.textContent = formatPrice(product.price_amount, product.price_currency);
 
+  const footer = document.createElement("div");
+  footer.className = "product-footer";
+
+  const openLink = document.createElement("a");
+  openLink.className = "product-open";
+  openLink.href = destinationUrl;
+  openLink.target = "_blank";
+  openLink.rel = "noopener noreferrer";
+  openLink.textContent = "View item";
+  openLink.addEventListener("click", () => recordProductEvent("product_click", product, destinationUrl));
+
+  const saveButton = document.createElement("button");
+  saveButton.className = "favorite-button";
+  saveButton.type = "button";
+  saveButton.setAttribute("aria-label", "Save item");
+  updateFavoriteButton(saveButton, product);
+  saveButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleSavedProduct(product, saveButton);
+  });
+
   copy.append(brand, title);
   if (subtitle.textContent) copy.append(subtitle);
   if (price.textContent) copy.append(price);
+  footer.append(openLink);
+  copy.append(footer);
 
-  card.append(image, copy);
+  card.append(image, copy, saveButton);
   return card;
+}
+
+function updateFavoriteButton(button, product) {
+  const isSaved = isProductSaved(product);
+  button.innerHTML = isSaved ? "♥" : "♡";
+  button.classList.toggle("is-saved", isSaved);
+  button.setAttribute("aria-label", isSaved ? "Remove saved item" : "Save item");
+  button.title = isSaved ? "Remove saved item" : "Save item";
+}
+
+function isProductSaved(product) {
+  return savedItems.some((item) => item.productId === product.id);
+}
+
+function toggleSavedProduct(product, button) {
+  recordProductEvent("save_attempt", product, product.checkout_url || product.source_url || product.url || null);
+
+  if (isProductSaved(product)) {
+    savedItems = savedItems.filter((item) => item.productId !== product.id);
+    persistSavedItems();
+    updateFavoriteButton(button, product);
+    return;
+  }
+
+  const item = {
+    productId: product.id,
+    tagId: currentTag?.id || tagId,
+    name: product.name || "",
+    brand: product.brand || "",
+    imageUrl: product.image_url || "",
+    price: formatPrice(product.price_amount, product.price_currency),
+    url: normalizeUrl(product.checkout_url || product.source_url || product.url || ""),
+    savedAt: new Date().toISOString()
+  };
+
+  savedItems = [item, ...savedItems.filter((existing) => existing.productId !== item.productId)].slice(0, 50);
+  persistSavedItems();
+  updateFavoriteButton(button, product);
+  recordProductEvent("saved_item", product, item.url);
+  showSaveSheet(item);
+}
+
+function persistSavedItems() {
+  localStorage.setItem(savedItemsKey, JSON.stringify(savedItems));
+}
+
+function showSaveSheet(item) {
+  savePreviewEl.replaceChildren(renderSavePreview(item));
+  saveSheetEl.hidden = false;
+  document.body.classList.add("sheet-open");
+}
+
+function hideSaveSheet() {
+  saveSheetEl.hidden = true;
+  document.body.classList.remove("sheet-open");
+}
+
+function renderSavePreview(item) {
+  const preview = document.createElement("article");
+  preview.className = "save-product-preview";
+
+  const image = document.createElement("img");
+  image.src = item.imageUrl || "";
+  image.alt = "";
+
+  const copy = document.createElement("div");
+  const brand = document.createElement("span");
+  brand.textContent = item.brand || "Saved item";
+  const title = document.createElement("strong");
+  title.textContent = splitCommerceTitle(item.name).title || item.name || "Product";
+  const price = document.createElement("p");
+  price.textContent = item.price || "";
+
+  copy.append(brand, title);
+  if (price.textContent) copy.append(price);
+  preview.append(image, copy);
+  return preview;
 }
 
 function renderError(title, message) {
@@ -130,8 +247,18 @@ function renderError(title, message) {
 }
 
 function getTagIdFromPath() {
-  const match = window.location.pathname.match(/\/t\/([^/]+)/);
-  return match?.[1] || "";
+  const parts = window.location.pathname.split("/").filter(Boolean);
+  const tIndex = parts.indexOf("t");
+  if (tIndex >= 0 && parts[tIndex + 1]) return parts[tIndex + 1];
+  if (parts.length >= 3) return parts[parts.length - 1];
+  return "";
+}
+
+function deriveOrgName(products) {
+  const brands = [...new Set(products.map((product) => product.brand).filter(Boolean))];
+  if (brands.length === 1) return brands[0];
+  if (brands.length > 1) return "Available here";
+  return "";
 }
 
 function normalizeUrl(value) {
@@ -180,3 +307,83 @@ function escapeHtml(value) {
     "'": "&#039;"
   })[char]);
 }
+
+function loadSavedItems() {
+  try {
+    return JSON.parse(localStorage.getItem(savedItemsKey) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+async function recordTagOpened(tag, products) {
+  await recordEvents([
+    eventRow("tap", tag, null),
+    ...products.map((product) => eventRow("product_impression", tag, product, product.checkout_url || product.source_url || product.url))
+  ]);
+}
+
+async function recordProductEvent(type, product, destinationUrl) {
+  if (!currentTag) return;
+  await recordEvents([eventRow(type, currentTag, product, destinationUrl)]);
+}
+
+function eventRow(type, tag, product, destinationUrl = null) {
+  return {
+    event_type: type,
+    store_id: tag.store_id,
+    location_id: tag.location_id,
+    zone_id: tag.zone_id,
+    tag_id: tag.id,
+    product_id: product?.id || null,
+    anonymous_device_id: anonymousDeviceId(),
+    session_id: sessionId,
+    device_type: deviceType(),
+    source: "web",
+    destination_url: destinationUrl || null,
+    metadata: product ? { product_name: product.name || "" } : {}
+  };
+}
+
+async function recordEvents(rows) {
+  if (!rows.length) return;
+
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/engagement_events`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify(rows)
+    });
+  } catch (error) {
+    console.warn("Could not record web engagement event", error);
+  }
+}
+
+function anonymousDeviceId() {
+  let value = localStorage.getItem(deviceIdKey);
+  if (!value) {
+    value = makeId();
+    localStorage.setItem(deviceIdKey, value);
+  }
+  return value;
+}
+
+function makeId() {
+  return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function deviceType() {
+  const userAgent = navigator.userAgent.toLowerCase();
+  if (userAgent.includes("android")) return "android";
+  if (userAgent.includes("iphone")) return "iphone_web";
+  if (userAgent.includes("ipad")) return "ipad_web";
+  return "web";
+}
+
+saveBackdropEl.addEventListener("click", hideSaveSheet);
+saveCloseEl.addEventListener("click", hideSaveSheet);

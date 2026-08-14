@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pathway Account</title>
+    <meta name="description" content="Create or log in to your Pathway shopper account.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=20260804k">
+  </head>
+  <body class="auth-page">
+    <main class="auth-page-shell">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <div class="auth-glow" aria-hidden="true"></div>
+        <header class="auth-panel-header">
+          <a href="/" aria-label="Pathway home">
+            <img src="/assets/pathway-logo-white.png" alt="">
+          </a>
+          <a class="auth-close" href="/" aria-label="Close">×</a>
+        </header>
+
+        <div class="auth-copy">
+          <p class="eyebrow">Pathway account</p>
+          <h1 id="auth-title">Save your finds.</h1>
+          <p id="auth-subtitle">Create a shopper profile so favorites can follow you from store to web.</p>
+        </div>
+
+        <div class="auth-toggle" aria-label="Choose account action">
+          <a href="/signup" data-auth-mode="signup" class="is-active">Sign Up</a>
+          <a href="/login" data-auth-mode="login">Log In</a>
+        </div>
+
+        <form id="customer-auth-form" class="customer-auth-form">
+          <div id="auth-progress" class="auth-progress" aria-label="Signup progress"></div>
+          <div id="auth-step-flow" class="auth-step-flow"></div>
+          <div class="auth-action-row">
+            <button id="auth-submit" class="button button-primary" type="submit">Continue</button>
+            <button id="auth-back" class="button button-secondary" type="button">Back</button>
+          </div>
+          <p id="auth-status" class="auth-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/auth.js?v=20260804k" type="module"></script>
+  </body>
+</html>

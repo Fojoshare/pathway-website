@@ -1,10 +1,20 @@
 {
   "outputDirectory": "dist",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/t/:tagId",
+      "source": "/portal/:path*",
+      "destination": "/portal/index.html"
+    },
+    {
+      "source": "/t/:tagId*",
+      "destination": "/t/index.html"
+    },
+    {
+      "source": "/:brand/:tagId",
+      "destination": "/t/index.html"
+    },
+    {
+      "source": "/:brand/:location/:tagId",
       "destination": "/t/index.html"
     }
   ],

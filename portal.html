@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pathway Portal</title>
+    <meta name="description" content="Manage Pathway organizations, locations, app clip branding, and reporting.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=20260813a">
+  </head>
+  <body class="portal-page">
+    <main class="portal-shell">
+      <section id="portal-auth" class="portal-auth-card" aria-labelledby="portal-auth-title">
+        <div class="portal-auth-glow" aria-hidden="true"></div>
+        <img src="/assets/pathway-logo-white.png" alt="" class="portal-logo">
+        <p class="eyebrow">Pathway Portal</p>
+        <h1 id="portal-auth-title">Retail infrastructure, from one place.</h1>
+        <p>Log in with a provisioned Pathway admin account to manage organizations, stores, app clip experiences, and reporting.</p>
+        <form id="portal-login-form" class="portal-login-form">
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" placeholder="you@pathwaytap.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+          </label>
+          <button class="button button-primary" type="submit">Log In</button>
+          <a href="/forgot-password" class="portal-inline-link">Forgot password?</a>
+          <p id="portal-login-status" class="portal-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="portal-app" class="portal-app" hidden>
+        <header class="portal-topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1 id="portal-heading">Admin</h1>
+          </div>
+          <div class="portal-topbar-actions">
+            <button id="create-org-toggle" class="portal-pill portal-create-toggle" type="button" hidden>Create organization</button>
+            <button id="portal-signout" class="portal-pill" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <div id="portal-role-warning" class="portal-warning" hidden>
+          This account is not provisioned for retailer access. Ask Pathway to add it to an organization.
+        </div>
+
+        <div id="super-admin-tools" class="portal-panel portal-create-panel" hidden>
+          <form id="create-org-form" class="portal-form create-org-form" hidden>
+            <div class="create-org-copy">
+              <p class="eyebrow">New retailer</p>
+              <h2>Create organization</h2>
+            </div>
+            <label>
+              <span>Organization name</span>
+              <input name="name" placeholder="Nike" required>
+            </label>
+            <label>
+              <span>Brand URL path</span>
+              <input name="slug" placeholder="nike">
+            </label>
+            <label>
+              <span>First location</span>
+              <input name="locationName" placeholder="SoHo" required>
+            </label>
+            <button class="button button-primary" type="submit">Create organization</button>
+            <p id="create-org-status" class="portal-status" role="status"></p>
+          </form>
+        </div>
+
+        <div class="portal-grid">
+          <aside class="portal-panel portal-sidebar">
+            <div class="portal-panel-header">
+              <div>
+                <p id="rail-eyebrow" class="eyebrow">Accounts</p>
+                <h2 id="rail-title">Organizations</h2>
+              </div>
+            </div>
+            <div id="organization-list" class="organization-list"></div>
+          </aside>
+
+          <section class="portal-panel portal-detail">
+            <div id="organization-detail" class="organization-detail">
+              <div class="portal-empty">
+                <p class="eyebrow">Select a retailer</p>
+                <h2>Choose a workspace to manage URLs, access, locations, and App Clip cards.</h2>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/portal.js?v=20260813a" type="module"></script>
+  </body>
+</html>

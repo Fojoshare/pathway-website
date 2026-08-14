@@ -1,1 +1,4 @@
 /t/* /t/index.html 200
+/portal/* /portal/index.html 200
+/*/* /t/index.html 200
+/*/*/* /t/index.html 200
