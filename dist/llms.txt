@@ -1,0 +1,20 @@
+# Pathway
+
+> Pathway connects in-store displays to online shopping with NFC tags. Shoppers can browse and save products without downloading an app.
+
+## Official pages
+
+- [Pathway for retailers](https://www.pathwaytap.com/): One NFC tag can link to a product or a whole rack. Retail teams can compare engagement across displays and locations.
+- [Retailer questions](https://www.pathwaytap.com/#faq): How taps, checkout and pilot measurement work.
+- [Pathway for shoppers](https://www.pathwaytap.com/shoppers.html): Try a sample rack, learn how to save items and return to the retailer’s online store.
+
+## Shopping and measurement
+
+On a compatible phone, tap the Pathway mark and open the prompt. Pathway supports an iPhone App Clip and web browsing. Web favorites are stored in the current browser. Purchases take place on the retailer’s website.
+
+Pathway reports taps, product views, saves and outbound clicks. Sample report numbers are illustrative. Clicks do not establish purchases.
+
+## Retail pilots
+
+- [Plan a pilot](https://www.pathwaytap.com/#contact): Start with one store display and select the products to feature.
+- [Contact Pathway](mailto:hello@pathwaytap.com)
