@@ -1,123 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Pathway</title>
-    <meta name="description" content="Pathway helps shoppers save the products they find in stores.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260804h">
-  </head>
-  <body>
-    <main class="site-shell">
-      <header class="site-nav" aria-label="Primary navigation">
-        <a class="brand-lockup" href="index.html" aria-label="Pathway home">
-          <img src="assets/pathway-logo-white.png" alt="" class="brand-logo">
-          <span>Pathway</span>
-        </a>
-        <nav class="nav-links" aria-label="Page sections">
-          <a href="#how">How it works</a>
-          <a href="#saved">Saved</a>
-          <a href="#retailers">Retailers</a>
-        </nav>
-        <a class="nav-cta" href="retailers.html">Retailers</a>
-      </header>
-
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Shop in store. Save for later.</p>
-          <h1 id="hero-title">Save what you find in store.</h1>
-          <p class="hero-subtitle">
-            Tap a Pathway tag to see what is nearby, keep favorites, and come back when you are ready.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="signup">Start saving</a>
-            <a class="button button-secondary" href="login">Log in</a>
-          </div>
-        </div>
-
-        <div class="hero-racks" aria-label="Clothing racks with Pathway tap tags">
-          <img src="assets/racks-hero-generated.png" alt="Two clothing racks with jackets and Pathway tap tags">
-          <div class="floating-save">
-            <span>Saved</span>
-            <strong>Washed Utility Jacket</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="split-section" id="how">
-        <div>
-          <p class="eyebrow">How it works</p>
-          <h2>From rack to saved list in seconds.</h2>
-        </div>
-        <div class="steps">
-          <article class="glass-card">
-            <span class="step-icon">Tap</span>
-            <h3>Find the tag</h3>
-            <p>Tap your phone on the Pathway mark in store.</p>
-          </article>
-          <article class="glass-card">
-            <span class="step-icon">Browse</span>
-            <h3>See the display</h3>
-            <p>Open the products tied to that rack, table, or zone.</p>
-          </article>
-          <article class="glass-card">
-            <span class="step-icon">Save</span>
-            <h3>Keep the shortlist</h3>
-            <p>Favorite the pieces you want to revisit later.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="feature-band saved-section" id="saved">
-        <div class="dashboard-panel saved-panel">
-          <div class="dashboard-header">
-            <span>Saved for later</span>
-            <strong>12</strong>
-          </div>
-          <div class="saved-list" aria-label="Example saved products">
-            <article>
-              <span></span>
-              <div>
-                <strong>Washed Utility Jacket</strong>
-                <p>Alder Market</p>
-              </div>
-            </article>
-            <article>
-              <span></span>
-              <div>
-                <strong>Ribbed Crew Tee</strong>
-                <p>Northline Goods</p>
-              </div>
-            </article>
-            <article>
-              <span></span>
-              <div>
-                <strong>Canvas Field Tote</strong>
-                <p>Hearth Supply</p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="section-copy">
-          <p class="eyebrow">Saved items</p>
-          <h2>Your shortlist, ready when you are.</h2>
-          <p>
-            Pathway gives every in-store find a place to live, so you can step away without starting over.
-          </p>
-        </div>
-      </section>
-
-      <section class="shoppers retailer-teaser" id="retailers">
-        <p class="eyebrow">For retailers</p>
-        <h2>Make every display easier to remember.</h2>
-        <p>
-          Help shoppers save what they discover in person, and learn which displays are creating intent.
-        </p>
-        <a class="button button-secondary" href="retailers.html">For retailers</a>
-      </section>
-    </main>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathway for shoppers — Take the rack with you</title>
+<meta name="description" content="Tap the Pathway mark in store to see the pieces on the rack, save favorites and shop later. No app download needed.">
+<link rel="icon" href="/assets/mark.webp">
+<link rel="stylesheet" href="/shop.css?v=1">
+<script defer src="/lookbook.js"></script>
+</head>
+<body>
+<header class="bar">
+<a class="logo" href="/shoppers.html"><img src="/assets/mark.webp" alt="">Pathway</a>
+<nav><a class="wide" href="#how">How it works</a><a class="wide" href="/retailers.html">For retailers ↗</a><a href="/login">Log in</a><a class="pill" href="/saved">Saved ♡</a></nav>
+</header>
+<main>
+<section class="cover">
+<div>
+<p class="eyebrow">No app download needed</p>
+<h1>Take the rack<br>with you<span>.</span></h1>
+<p>Tap the Pathway mark in store to see what’s on the rack. Save the pieces you love and shop them later.</p>
+<a href="/saved" class="button button-primary">View saved items &nbsp; ↗</a>
+<a href="#how" class="learn">How it works ↓</a>
+</div>
+<section class="sample" aria-label="Interactive sample rack">
+<div class="photo" role="img" aria-label="Silver shell"></div>
+<div class="label">Sample rack &nbsp; / &nbsp; <span>01</span></div>
+<button hidden class="favorite-button" aria-pressed="false" aria-label="Try saving Silver shell">♡</button>
+<div class="caption"><div aria-live="polite"><h2>Silver shell</h2><p>Try the heart to save a sample</p></div>
+<div class="choices" hidden>
+<button aria-label="Silver shell" aria-pressed="true"></button><button aria-label="Rain jacket" aria-pressed="false"></button><button aria-label="Running tee" aria-pressed="false"></button><button aria-label="Track shorts" aria-pressed="false"></button>
+</div></div>
+</section></section>
+<section id="how">
+<p class="eyebrow">How it works</p>
+<h2>From the fitting room<br>to your favorites.</h2>
+<div class="steps">
+<article><h3>01 &nbsp; Tap the mark</h3><p>Hold the top of your phone near the Pathway logo on a display. Open the prompt to see one item or the whole rack.</p></article>
+<article id="saved"><h3>02 &nbsp; Save a piece</h3><p>Tap the heart beside an item. On the web, your list stays in this browser. You can start saving without an account.</p><a href="/saved">Open saved items ↗</a></article>
+<article><h3>03 &nbsp; Shop later</h3><p>Come back to your list and choose “View item” to check sizes, colors and availability on the store’s site.</p></article>
+</div></section>
+</main>
+<footer id="retailers" class="bar"><a href="/signup">Create account ↗</a><a href="/retailers.html">For retailers ↗</a></footer>
+</body></html>

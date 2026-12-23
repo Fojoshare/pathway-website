@@ -58,3 +58,9 @@ h1,h2,h3{letter-spacing:-.052em;word-spacing:.045em}
 .grid div:first-child i:after{content:var(--heart,'♡');background:var(--saved,white)}
 @media(max-width:800px) and (orientation:portrait){.demo{font-size:14px}.art{--x:68%}}
 @media(max-width:800px) and (orientation:portrait) and (min-height:690px){.stage{position:sticky;top:0}}
+.intro strong{color:white;font-weight:600}
+.clip{position:absolute;inset:auto .5em .5em;background:#262628;border-radius:1.65em;overflow:hidden;padding-bottom:1em;opacity:0}
+.clip img{display:block;box-sizing:content-box;width:3em;padding:3em 5.5em;background:black}
+.clip div{padding:1.2em 1em .5em;font-size:.9em}
+.clip span{float:right;background:#087afa;color:white;padding:.42em 1em;border-radius:2em;font-size:.84em}
+.clip small{padding-left:1.55em;font-size:.6em}

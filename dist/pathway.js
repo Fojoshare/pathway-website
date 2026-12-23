@@ -24,7 +24,7 @@ function draw(){
   const p=distance>0 ? clamp(-story.getBoundingClientRect().top/distance) : 0;
   const phase=(start,end)=>ease((p-start)/(end-start));
   const approach=phase(.025,.215), away=phase(.256,.47);
-  const open=phase(.30,.47), saved=phase(.54,.60), report=phase(.70,.88);
+  const open=phase(.426,.51), saved=phase(.54,.60), report=phase(.70,.88);
   const pulse=clamp((p-.208)/.12);
   const ring=get('.mark span');
   ring.style.transform='scale('+(1+pulse*2.25)+')';
@@ -42,6 +42,10 @@ function draw(){
   const scale=.76+.24*away;
   phone.style.transform='translate3d('+x+'px,'+y+'px,0) perspective(1500px) rotateZ('+(-18*tilt)+'deg) rotateY('+(-22*tilt-180*report)+'deg) rotateX('+(12*tilt)+'deg) scale('+scale+')';
   get('.standby').style.opacity=1-phase(.265,.36);
+  const clip=phase(.23,.30);
+  get(".clip").style.opacity=clip*(1-phase(.40,.44));
+  get(".clip").style.transform="translateY("+((1-clip)*100)+"%)";
+  get(".clip span").style.transform="scale("+(1-.14*Math.sin(Math.PI*clamp((p-.36)/.052)))+")";
   get('.collection').style.opacity=open;
   get('.collection').style.transform='translateY('+((1-open)*1.8)+'em)';
   get('.save').style.opacity=saved;
@@ -55,7 +59,7 @@ demo.addEventListener('click',()=>{
   stopDemo();
   const start=performance.now(), from=scrollY, to=story.getBoundingClientRect().top+scrollY+distance*.635;
   function step(now){
-    const t=clamp((now-start)/3400);
+    const t=clamp((now-start)/4700);
     window.scrollTo(0,from+(to-from)*t);
     if(t<1) playback=requestAnimationFrame(step);
   }

@@ -75,7 +75,7 @@ document.querySelectorAll("[data-auth-mode]").forEach((button) => {
 backButton?.addEventListener("click", () => {
   setStatus("", false);
   if (authMode === "login" || signupStepIndex === 0) {
-    window.location.href = "/";
+    window.location.href = "/shoppers.html";
     return;
   }
   signupStepIndex -= 1;
@@ -112,7 +112,7 @@ function openAuth(mode) {
 
 function closeAuth() {
   if (!modal) {
-    window.location.href = "/";
+    window.location.href = "/shoppers.html";
     return;
   }
   modal.hidden = true;
@@ -127,10 +127,10 @@ function setMode(mode) {
   authMode = mode === "login" ? "login" : "signup";
   const isSignup = authMode === "signup";
 
-  title.textContent = isSignup ? "Save your finds." : "Welcome back.";
+  title.textContent = isSignup ? "Join Pathway." : "Welcome back.";
   subtitle.textContent = isSignup
-    ? "Create your saved list in a few quick steps."
-    : "Log in to get back to the products you saved.";
+    ? "Create your shopper profile. No app download needed."
+    : "Log in to your Pathway account.";
   setStatus("", false);
 
   document.querySelectorAll("[data-auth-mode]").forEach((button) => {
@@ -165,7 +165,7 @@ function visibleSignupSteps() {
       key: "email",
       kicker: "First, your email",
       question: "What email should we use?",
-      helper: "This keeps your saved items connected to your account.",
+      helper: "You’ll use this email to log in.",
       input: "email",
       placeholder: "you@example.com",
       autocomplete: "email",
@@ -194,7 +194,7 @@ function visibleSignupSteps() {
       key: "postal_code",
       kicker: "Your area",
       question: "What ZIP code do you shop from?",
-      helper: "This helps make your saved list feel more local.",
+      helper: "Enter your shopping ZIP code.",
       input: "text",
       inputMode: "numeric",
       placeholder: "10013",
@@ -294,6 +294,7 @@ function renderStepControl(step) {
   return `
     <input
       class="step-input"
+      aria-label="${escapeHtml(step.question)}"
       name="${escapeHtml(step.key)}"
       type="${step.input}"
       value="${escapeHtml(value || "")}"
@@ -407,9 +408,7 @@ function renderLogin() {
   progressEl.hidden = true;
   stepFlow.innerHTML = `
     <div class="signup-step">
-      <p class="step-kicker">Log in</p>
-      <h2>Get back to your saved finds.</h2>
-      <p>Use the email and password connected to your Pathway account.</p>
+
       <label class="step-label">
         <span>Email</span>
         <input class="step-input" name="email" type="email" autocomplete="email" placeholder="you@example.com">
@@ -423,7 +422,7 @@ function renderLogin() {
   `;
   submitButton.textContent = "Log in";
   backButton.textContent = "Close";
-  backButton.hidden = false;
+  backButton.hidden = true;
   window.setTimeout(() => stepFlow.querySelector("input")?.focus(), 60);
 }
 

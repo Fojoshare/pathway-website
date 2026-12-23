@@ -15,6 +15,10 @@ const savedItemsKey = "pathway.web.savedItems";
 const deviceIdKey = "pathway.web.anonymousDeviceId";
 const sessionId = makeId();
 
+let returnFocus;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !saveSheetEl.hidden) hideSaveSheet();
+});
 let currentTag = null;
 let savedItems = loadSavedItems();
 
@@ -198,7 +202,7 @@ function toggleSavedProduct(product, button) {
   persistSavedItems();
   updateFavoriteButton(button, product);
   recordProductEvent("saved_item", product, item.url);
-  showSaveSheet(item);
+  if (savedItems.length === 1) showSaveSheet(item);
 }
 
 function persistSavedItems() {
@@ -207,12 +211,17 @@ function persistSavedItems() {
 
 function showSaveSheet(item) {
   savePreviewEl.replaceChildren(renderSavePreview(item));
+  returnFocus = document.activeElement;
   saveSheetEl.hidden = false;
+  document.querySelector(".tag-shell").inert = true;
+  saveCloseEl.focus();
   document.body.classList.add("sheet-open");
 }
 
 function hideSaveSheet() {
   saveSheetEl.hidden = true;
+  document.querySelector(".tag-shell").inert = false;
+  returnFocus?.focus();
   document.body.classList.remove("sheet-open");
 }
 
@@ -240,7 +249,7 @@ function renderSavePreview(item) {
 
 function renderError(title, message) {
   titleEl.textContent = title;
-  subtitleEl.textContent = "Pathway Tap";
+  subtitleEl.textContent = "Check the tag or try tapping again.";
   stateEl.hidden = false;
   stateEl.innerHTML = `<p>${escapeHtml(message)}</p>`;
   productsEl.replaceChildren();
@@ -257,7 +266,7 @@ function getTagIdFromPath() {
 function deriveOrgName(products) {
   const brands = [...new Set(products.map((product) => product.brand).filter(Boolean))];
   if (brands.length === 1) return brands[0];
-  if (brands.length > 1) return "Available here";
+  if (brands.length > 1) return "Collection";
   return "";
 }
 

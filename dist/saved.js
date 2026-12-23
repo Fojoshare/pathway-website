@@ -12,8 +12,8 @@ function render() {
     listEl.innerHTML = `
       <article class="saved-empty">
         <h2>No saved items yet</h2>
-        <p>Tap a heart on a Pathway product card and it will appear here.</p>
-        <a class="button button-primary" href="/">Keep browsing</a>
+        <p>Tap the Pathway mark in store, then the heart beside a piece to save it here. No app download needed.</p>
+        <a class="button button-primary" href="/shoppers.html#how">How it works ↓</a>
       </article>
     `;
     return;
@@ -30,6 +30,7 @@ function renderItem(item) {
   image.src = item.imageUrl || "";
   image.alt = item.name || "";
   image.loading = "lazy";
+  image.onerror = () => image.classList.add("is-empty");
 
   const copy = document.createElement("div");
   copy.className = "saved-item-copy";

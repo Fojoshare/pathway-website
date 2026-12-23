@@ -9,20 +9,22 @@
     <meta
       name="apple-itunes-app"
       content="app-id=6756865299, app-clip-bundle-id=tap.Pathway.Clip">
-    <link rel="stylesheet" href="/styles.css?v=20260804s">
+    <link rel="icon" href="/assets/mark.webp">
+    <link rel="stylesheet" href="/shop.css?v=1">
   </head>
   <body class="tag-page">
     <main class="tag-shell">
-      <header class="tag-view-header">
-        <a class="tag-brand" href="/" aria-label="Pathway home">
-          <img src="/assets/pathway-logo-white.png" alt="">
-        </a>
+      <header class="saved-app-header">
+        <a class="logo" href="/shoppers.html"><img src="/assets/mark.webp" alt="">Pathway</a>
+        <a class="pill" href="/saved">Saved ♡</a></header>
+      <section class="tag-view-header">
         <div>
           <p id="tag-org" class="eyebrow">Pathway Tap</p>
           <h1 id="tag-title">Loading...</h1>
-          <p id="tag-subtitle" class="muted">Finding products nearby</p>
+          <p id="tag-subtitle" class="muted">Opening the collection</p>
         </div>
-      </header>
+        <p class="note">No app download needed</p>
+      </section>
 
       <section id="state" class="state-card">
         <div class="loader" aria-hidden="true"></div>
@@ -39,17 +41,17 @@
         <div class="save-panel-content">
           <div id="save-preview" class="save-preview"></div>
           <div>
-            <h2 id="save-title">Save favorites in Pathway.</h2>
-            <p class="muted">Create an account to keep finds from every store in one place.</p>
+            <h2 id="save-title">Saved to this browser.</h2>
+            <p class="muted">Find it again under Saved on this device.</p>
           </div>
           <div class="save-actions">
-            <a class="button button-primary" href="/signup">Create account</a>
+            <a class="button button-primary" href="/saved">View saved items</a>
             <button id="save-close" class="button button-secondary" type="button">Keep browsing</button>
           </div>
         </div>
       </section>
     </div>
 
-    <script src="/tag.js?v=20260804s" type="module"></script>
+    <script src="/tag.js?v=shop1" type="module"></script>
   </body>
 </html>
