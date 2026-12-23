@@ -7,8 +7,8 @@
 <meta name="description" content="Turn a store display into a collection shoppers can save. See taps, product interest and returning shoppers across stores.">
 <link rel="icon" href="/assets/mark.webp">
 <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/manrope.woff">
-<link rel="stylesheet" href="/pathway.css">
-<script defer src="/pathway.js"></script>
+<link rel="stylesheet" href="/pathway.css?v=tap1">
+<script defer src="/pathway.js?v=tap1"></script>
 </head>
 <body>
 <header><a href="#top" class="brand"><img alt="" src="/assets/mark.webp">Pathway</a>
@@ -17,17 +17,22 @@
 <main id="top">
 <div id="story">
 <section class="stage">
-<img src="/assets/pathway-studio.webp" alt="A small lime Pathway mark on a rack of technical jackets" class="art" fetchpriority="high">
+<div class="art"><div class="frame">
+<img src="/assets/pathway-studio.webp" alt="A rack of technical jackets" fetchpriority="high">
+<div class="mark"><img src="/assets/mark.webp" alt="White Pathway logo"><span></span></div>
+</div></div>
 <div class="scene" aria-hidden="true"><div class="phone">
-<div class="front"><b>On this rack</b><small>Front display · 4 items</small><div class="grid"><div><i></i>Silver shell</div><div><i></i>Rain jacket</div><div><i></i>Running tee</div><div><i></i>Track shorts</div></div><div class="save">♥ &nbsp; Silver shell saved</div></div>
+<div class="front">
+<div class="standby"><img src="/assets/mark.webp" alt=""><div>Pathway</div></div>
+<div class="collection"><b>On this rack</b><small>Front display · 4 items</small><div class="grid"><div><i></i>Silver shell</div><div><i></i>Rain jacket</div><div><i></i>Running tee</div><div><i></i>Track shorts</div></div><div class="save">♥ &nbsp; Silver shell saved</div></div></div>
 <div class="back"><small>DEMO STORE</small><b>Front display</b><div class="numbers"><div>74<small>Tag taps</small></div><div>17<small>Product clicks</small></div></div><small>TOP SAVES</small><p>Silver shell <em>12</em></p><p>Rain jacket <em>8</em></p><p>Running tee <em>5</em></p><p>Track shorts <em>2</em></p><small>Illustrative data</small></div>
 </div></div>
 <div class="intro">
 <h1>Give every<br>shopper a<br>way back<span>.</span></h1>
 <p>Shoppers tap a rack to browse and save pieces for later. See which displays get taps and which products get saved.</p>
-<a class="button" href="#contact">Plan a pilot <span>↗</span></a>
+<a class="button" href="#contact">Plan a pilot <span>↗</span></a><button class="demo" hidden>See the tap ↓</button>
 </div>
-<div class="step second"><h2>One tap.<br>The entire rack<span>.</span></h2><p>A shopper finds a jacket but needs time to decide. One tap opens the collection. They save the jacket and can find it again at home.</p></div>
+<div class="step second"><h2>One tap.<br>The entire rack<span>.</span></h2><p>Hold a phone near the Pathway mark to open the collection. Save a favorite and come back to it later.</p></div>
 <div class="step third"><h2>See what<br>gets saved<span>.</span></h2><p>See which pieces shoppers save from each display and how often they click through to your store online.</p></div>
 <a class="scroll" href="#how"><u></u><span id="count">01 / 03</span> &nbsp; Explore ↓</a>
 </section></div>
