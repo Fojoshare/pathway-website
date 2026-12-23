@@ -7,9 +7,15 @@ const clamp = n => Math.max(0, Math.min(1,n));
 const ease = n => {const x=clamp(n); return x*x*(3-2*x)};
 let distance=0, dx=0, dy=0, scheduled=false, playback=0;
 
+// Extend only the App Clip beat, keeping the original scroll speed elsewhere.
+const clipHold = .14;
+const timelineLength = 1 + clipHold;
+const demoEnd = .635 + clipHold;
+const demoDuration = 4700 * demoEnd / .635;
+
 function layout(){
   stopDemo();
-  story.style.height = motion.matches ? '315svh' : '';
+  story.style.height = motion.matches ? (100 + 215 * timelineLength) + 'svh' : '';
   demo.hidden = !motion.matches;
   distance = story.offsetHeight-stage.offsetHeight;
   const tag = get('.mark').getBoundingClientRect();
@@ -21,9 +27,11 @@ function layout(){
 }
 
 function draw(){
-  const p=distance>0 ? clamp(-story.getBoundingClientRect().top/distance) : 0;
+  const progress=distance>0 ? clamp(-story.getBoundingClientRect().top/distance) : 0;
+  const elapsed = progress * timelineLength;
+  const p = elapsed - Math.min(clipHold, Math.max(0, elapsed - .36));
   const phase=(start,end)=>ease((p-start)/(end-start));
-  const approach=phase(.025,.215), away=phase(.256,.47);
+  const approach=phase(.025,.215), away=ease((elapsed-.256)/(.47-.256));
   const open=phase(.426,.51), saved=phase(.54,.60), report=phase(.70,.88);
   const pulse=clamp((p-.208)/.12);
   const ring=get('.mark span');
@@ -31,7 +39,7 @@ function draw(){
   ring.style.opacity=Math.sin(Math.PI*pulse);
   art.style.opacity=1-.91*away;
   const active=p<.24?intro:p<.79?second:third;
-  for(const [el,opacity] of [[intro,1-phase(.13,.25)],[second,phase(.25,.37)*(1-phase(.70,.79))],[third,phase(.79,.88)]]){
+  for(const [el,opacity] of [[intro,1-phase(.13,.25)],[second,ease((elapsed-.25)/.12)*(1-phase(.70,.79))],[third,phase(.79,.88)]]){
     el.style.opacity=opacity;
     el.inert=el!==active;
   }
@@ -52,14 +60,14 @@ function draw(){
   phone.style.setProperty('--heart',saved>.35?'"♥"':'"♡"');
   phone.style.setProperty('--saved',saved>.35?'var(--lime)':'white');
   get('#count').textContent='0'+(active===intro?1:active===second?2:3)+' / 03';
-  story.style.setProperty('--progress',(33+67*p)+'%');
+  story.style.setProperty('--progress',(33+67*progress)+'%');
 }
 function stopDemo(){cancelAnimationFrame(playback);playback=0}
 demo.addEventListener('click',()=>{
   stopDemo();
-  const start=performance.now(), from=scrollY, to=story.getBoundingClientRect().top+scrollY+distance*.635;
+  const start=performance.now(), from=scrollY, to=story.getBoundingClientRect().top+scrollY+distance*demoEnd/timelineLength;
   function step(now){
-    const t=clamp((now-start)/4700);
+    const t=clamp((now-start)/demoDuration);
     window.scrollTo(0,from+(to-from)*t);
     if(t<1) playback=requestAnimationFrame(step);
   }
