@@ -33,3 +33,7 @@ header{padding:22px 6%}nav{display:none}.intro,.step{top:13%;left:6%;width:90%;t
 @media(max-width:800px) and (min-height:651px) and (max-height:710px){.stage{position:relative}}
 @media(min-aspect-ratio:2/1){.art{width:90%;object-position:62% 40%}}
 @media(prefers-reduced-motion:reduce){.stage{position:relative}}
+.back{padding-top:2.45em}.back p{padding:.86em 0}.back .numbers{padding:.85em 0}.back small{margin-bottom:1.2em}
+h1,h2,h3{letter-spacing:-.052em;word-spacing:.045em}
+@media(max-width:800px) and (orientation:portrait){.step{top:9%}.step p{margin-top:.8em;font-size:min(4vw,1.9svh)}.step h2{font-size:min(10.5vw,6svh)}.art{object-position:75% 50%}.intro p{max-width:22em}.scroll{bottom:2%}}
+@media(max-height:710px),(prefers-reduced-motion:reduce){#count,.scroll u{display:none}}
